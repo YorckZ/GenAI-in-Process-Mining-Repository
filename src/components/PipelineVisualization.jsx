@@ -63,7 +63,6 @@ export default function PipelineVisualization() {
 
       // Create new visualization
       vizRef.current = createPipelineVisualization(container, vizData, {
-        height: 320,
         selectedStep: selectedStepRef.current,
         selectedModality: selectedModalityRef.current,
         animated: true,
@@ -107,7 +106,6 @@ export default function PipelineVisualization() {
 
           vizRef.current.destroy();
           vizRef.current = createPipelineVisualization(containerRef.current, vizData, {
-            height: 320,
             selectedStep: selectedStepRef.current,
             selectedModality: selectedModalityRef.current,
             animated: false,
@@ -132,8 +130,8 @@ export default function PipelineVisualization() {
     <div
       ref={containerRef}
       role="figure"
-      aria-label="Interactive pipeline visualization showing the process mining workflow steps"
-      style={{ width: '100%', minHeight: '280px' }}
+      aria-label="Event Log Generation and independent process mining activities"
+      style={{ width: '100%', minHeight: '280px', overflowX: 'auto' }}
     />
   );
 }

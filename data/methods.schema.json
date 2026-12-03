@@ -56,7 +56,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "enum": ["collect", "preprocess", "abstract_aggregate", "correlate_cases", "enhance_visualization", "apply_mining"]
+            "enum": ["collect", "action_oriented", "conformance_checking", "performance_analysis", "predictive_monitoring", "process_discovery", "process_enhancement"]
           },
           "name": {
             "type": "string"
@@ -108,7 +108,7 @@
           },
           "pipeline_step": {
             "type": "string",
-            "enum": ["collect", "preprocess", "abstract_aggregate", "correlate_cases", "enhance_visualization", "apply_mining"],
+            "enum": ["collect", "action_oriented", "conformance_checking", "performance_analysis", "predictive_monitoring", "process_discovery", "process_enhancement"],
             "description": "Primary pipeline step"
           },
           "short_description": {

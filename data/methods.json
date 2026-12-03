@@ -15,52 +15,59 @@
   "pipeline_steps": [
     {
       "id": "collect",
-      "name": "Collect",
-      "description": "Data collection and integration",
+      "name": "Event Log Generation",
+      "description": "Generate event logs from source data",
       "order": 1,
-      "color": "#f4d03f"
+      "color": "#bf616a"
     },
     {
-      "id": "preprocess",
-      "name": "Preprocess",
-      "description": "Data cleaning and pre-processing",
+      "id": "action_oriented",
+      "name": "Action-Oriented Process Mining",
+      "description": "Use process insights to trigger actions",
       "order": 2,
-      "color": "#52be80"
+      "color": "#d08770"
     },
     {
-      "id": "abstract_aggregate",
-      "name": "Abstract & Aggregate",
-      "description": "Event abstraction and aggregation from raw data",
+      "id": "conformance_checking",
+      "name": "Conformance Checking",
+      "description": "Compare observed behavior with a reference process",
       "order": 3,
-      "color": "#5dade2"
+      "color": "#ebcb8b"
     },
     {
-      "id": "correlate_cases",
-      "name": "Correlate Cases",
-      "description": "Case correlation and integration of multiple sources",
+      "id": "performance_analysis",
+      "name": "Performance Analysis",
+      "description": "Analyze process timing, bottlenecks, and resource use",
       "order": 4,
-      "color": "#af7ac5"
+      "color": "#a3be8c"
     },
     {
-      "id": "apply_mining",
-      "name": "Apply Mining",
-      "description": "Process mining analysis (discovery, conformance, etc.)",
+      "id": "predictive_monitoring",
+      "name": "Predictive Process Monitoring",
+      "description": "Predict outcomes of ongoing processes",
       "order": 5,
-      "color": "#ec7063"
+      "color": "#b48ead"
     },
     {
-      "id": "enhance_visualization",
-      "name": "Enhance & Visualize",
-      "description": "Visualization and user-interaction enhancements",
+      "id": "process_discovery",
+      "name": "Process Discovery",
+      "description": "Discover process models and patterns from observed behavior",
       "order": 6,
-      "color": "#eb984e"
+      "color": "#88c0d0"
+    },
+    {
+      "id": "process_enhancement",
+      "name": "Process Enhancement",
+      "description": "Enrich process data, models, and visualizations",
+      "order": 7,
+      "color": "#8fbcbb"
     }
   ],
   "methods": [
     {
       "id": "unstructured-data-slr",
       "name": "Unstructured Data in Process Mining: A Systematic Literature Review",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "A comprehensive literature review that identifies and analyzes 24 primary studies on integrating unstructured data (text, image, video, etc.) in process mining. It outlines current approaches and challenges across various pipeline steps, highlighting the need for methods to extract and leverage unstructured data in event logs  .",
       "algorithm_summary": "This survey systematically categorizes existing methods for including unstructured data in process mining. It defines key challenges such as event abstraction, case correlation, and visualization for unstructured sources. The review discusses solutions like natural language processing for text logs, computer vision for images/videos, and IoT data integration, summarizing their contributions and limitations. It concludes with identified research gaps and future directions for improving end-to-end pipelines  .",
       "inputs": [
@@ -114,7 +121,7 @@
     {
       "id": "object-centric-unstructured-architecture",
       "name": "Refining the Process Picture: Unstructured Data in Object-Centric Process Mining (OCRAUD)",
-      "pipeline_step": "correlate_cases",
+      "pipeline_step": "collect",
       "short_description": "Introduces OCRAUD, a reference architecture guiding the integration of unstructured data sources (e.g., video, sensor streams) with traditional event logs in object-centric process mining. It instantiates the architecture for video and sensor data, providing a design science artifact to combine multiple data types for a more holistic process analysis  .",
       "algorithm_summary": "OCRAUD defines a multi-layered architecture to ingest unstructured data alongside structured event logs in an object-centric manner. It outlines steps for data extraction from unstructured sources, mapping those data to process objects and events, and merging them with standard logs. The approach was developed via design science: expert interviews validated the architecture, and a software prototype demonstrated how video analytics (object tracking, activity recognition) and IoT sensor readings can be converted into events and linked to process instances  . The published prototype code supports extending the architecture to other data types.",
       "inputs": [
@@ -301,7 +308,7 @@
     {
       "id": "text2el-plus",
       "name": "Text2EL+: Expert Guided Event Log Enrichment Using Unstructured Text",
-      "pipeline_step": "preprocess",
+      "pipeline_step": "collect",
       "short_description": "Proposes a method (Text2EL+) to enrich traditional event logs with information extracted from unstructured textual documents. Domain experts guide the NLP-based extraction of events or attributes from texts (like incident descriptions or notes) to augment the event log, improving its completeness and quality for process mining  .",
       "algorithm_summary": "Text2EL+ combines natural language processing and expert knowledge to identify process-relevant information in unstructured text. The approach uses text mining techniques (e.g., entity recognition, classification) to suggest events or event attributes (e.g., reasons, comments) that are not recorded in the structured log. An expert then validates or refines these suggestions. The enriched log contains additional events or data fields derived from free text, enabling deeper analysis. The method was evaluated on real logs, demonstrating improved log completeness and accuracy in subsequent process mining tasks  . It leverages domain ontologies and iterative feedback to increase precision.",
       "inputs": [
@@ -353,7 +360,7 @@
     {
       "id": "video-analytics-pipeline",
       "name": "Analytics Pipeline for Process Mining on Video Data",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Presents an end-to-end pipeline that converts raw video recordings into structured event logs, enabling process mining on video data. It uses computer vision techniques (object tracking, spatio-temporal action detection) followed by event abstraction methods to identify higher-level events from video frames, which can then be analyzed with standard process mining algorithms  .",
       "algorithm_summary": "The pipeline consists of multiple stages: (1) Object detection and tracking to identify relevant entities in video frames; (2) Action recognition to detect when certain tasks or activities occur; (3) Temporal aggregation and abstraction to translate low-level detected actions into discrete events (with timestamps and labels); (4) Event log generation mapping these events to case identifiers (if applicable)  . The approach raises the abstraction level of video observations by grouping primitive actions into process-relevant events. In evaluation on an unlabeled video dataset (e.g., surveillance of an animal process), the pipeline successfully extracted meaningful event logs, which were validated by discovering plausible process models  . This validates the feasibility of mining processes directly from video streams.",
       "inputs": [
@@ -460,7 +467,7 @@
     {
       "id": "multimodal-log-fusion",
       "name": "Enriching Business Process Event Logs with Multimodal Evidence",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Introduces an approach to create process mining-ready event logs by integrating multiple modalities (textual, visual, auditory, and sensor data). It addresses blind spots of single-source logs by fusing evidence from various data forms into a unified event representation, emphasizing privacy, performance, and avoiding AI hallucinations in the generated logs  .",
       "algorithm_summary": "The approach defines a pipeline where different modalities of data capturing the same process (e.g., video demonstrations, audio of clicks, depth sensor readings, textual instructions) are processed and aligned to produce a more complete event log. Key steps include: (1) Modality-specific event extraction (e.g., recognizing actions from video, sounds from audio, etc.); (2) Timestamp alignment and synchronization of events across modalities; (3) Fusion of events ensuring consistency and minimal redundancy  . The approach also incorporates mechanisms to preserve privacy by processing raw evidence in a controlled manner and uses strategies to mitigate false events (hallucinations) from AI components. The resulting multimodal log provides a holistic view of the process, which was shown to uncover process steps that would be missed by any single modality alone  .",
       "inputs": [
@@ -512,7 +519,7 @@
     {
       "id": "edge-miner",
       "name": "EdgeMiner: Distributed Process Mining at the Data Sources",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Proposes a novel distributed process discovery algorithm (EdgeMiner) that operates directly on IoT sensor nodes in real-time. Instead of centralizing event data, each sensor node locally tracks and aggregates the successor relationships of events, enabling process models to be mined at the edge, which improves scalability and privacy for high-volume IoT event streams  .",
       "algorithm_summary": "EdgeMiner modifies the traditional α-algorithm style discovery by pushing computation to the edge: Each sensor device maintains links between events it generates and subsequent events observed either locally or in its neighbors. The algorithm ensures that as events occur, their directly-follows relationships are recorded on the sensing node without sending all raw data to a central server  . Periodically or on query, the distributed network of nodes can assemble a global process model by combining these local successor counts. Analytical and experimental evaluation showed that EdgeMiner correctly identifies process order relations while drastically reducing central communication (up to 96% less data sent)  . The approach handles event streams and is resilient to delays by local buffering, making it suitable for real-time, large-scale IoT environments.",
       "inputs": [
@@ -569,7 +576,7 @@
     {
       "id": "iot-online-detection",
       "name": "Online Detection of Process Activity Executions from IoT Sensors",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Describes a framework for real-time event abstraction from IoT sensor streams using automatically generated Complex Event Processing (CEP) rules. It converts low-level, high-frequency sensor signals into high-level process activities on-the-fly, allowing live monitoring and analysis of physical processes (e.g., in smart factories or healthcare)  .",
       "algorithm_summary": "The framework automatically derives CEP patterns that detect when a sensor data sequence corresponds to a known process activity. It avoids heavy supervised learning by analyzing sensor metadata and simple unsupervised techniques to propose detection rules. A flexible software architecture deploys these rules on a stream processing engine to flag activity start/completion events in real-time  . The system is extensible, allowing minimal human input to define new activity templates. In evaluations on manufacturing and healthcare scenarios, the approach achieved high throughput and acceptable accuracy for activities with distinct sensor signatures  . It also identified limitations when activities have variable sensor patterns, suggesting further improvements like adaptive rule refinement for increased robustness.",
       "inputs": [
@@ -627,7 +634,7 @@
     {
       "id": "tropiccal-clustering",
       "name": "TROPICCAL: Multi-perspective Trace Clustering for IoT-enhanced Processes",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Introduces TROPICCAL, an enhanced trace clustering technique that incorporates IoT time-series data into process instance clustering. It extends the earlier TROPIC approach by adding context event extraction from sensor data and providing explainable cluster characterizations, yielding more insightful variants for IoT-augmented processes  .",
       "algorithm_summary": "TROPICCAL clusters process traces by jointly considering: (1) Control-flow perspective (activity sequence similarity); (2) Trace attributes (case-level data); and (3) IoT time-series perspective, including automatically detected context events from sensor readings  . A new contribution is identifying 'context events' in continuous sensor data that signal significant moments (e.g., threshold crossings) relevant to the process. These context events are appended to traces. The approach then performs clustering (using distance measures combining all three perspectives) to group traces into variants. Additionally, TROPICCAL employs permutation feature importance to explain which attributes or sensor-derived features drive each cluster formation  . In a real smart manufacturing use case, TROPICCAL produced clusters aligned with known process scenarios and provided understandable explanations (via key sensor patterns) for each variant  .",
       "inputs": [
@@ -683,7 +690,7 @@
     {
       "id": "iot-data-quality-issues",
       "name": "Defining Data Quality Issues in Process Mining with IoT Data",
-      "pipeline_step": "preprocess",
+      "pipeline_step": "collect",
       "short_description": "Identifies and categorizes common data quality issues that arise when combining IoT sensor data with event logs for process mining. It discusses issues like noise, missing sensor readings, timestamp misalignments, and context uncertainty, highlighting their impact on process mining results and how existing techniques cope with them  .",
       "algorithm_summary": "This work does not propose an algorithm but provides a taxonomy of IoT-related data quality problems and preliminary solutions. Key issues include: (1) Sensor Noise and Outliers – erratic readings causing false events; (2) Missing Data – sensors offline or not recording certain events; (3) Time Drift – clock differences leading to misordered events; (4) Context Mismatch – sensor events that are hard to map to business process context. For each category, the paper discusses detection strategies (e.g., statistical filters for noise, interpolation for missing values) and remediation or logging strategies (e.g., extending XES with attributes to mark uncertain or estimated data)  . It emphasizes that high data quality is crucial for trustable process mining outcomes and suggests extending event log standards (like with an IoT extension) to explicitly handle these issues.",
       "inputs": [
@@ -793,7 +800,7 @@
     {
       "id": "llm-legal-log-enrichment",
       "name": "Leveraging Process Mining and Event Log Enrichment in Public Procurement (LLM-aided)",
-      "pipeline_step": "preprocess",
+      "pipeline_step": "collect",
       "short_description": "A case study in public procurement processes where process mining is combined with AI techniques to extract missing events from legal documents. It uses Large Language Models (LLMs) to analyze unstructured legal text (tender documents, legislation) to identify events and deadlines, augmenting the event logs for compliance checking and performance analysis  .",
       "algorithm_summary": "The methodology involved feeding contract and procurement documents into an NLP pipeline powered by a GPT-based LLM, which was tuned to find mentions of relevant procedural steps and dates (e.g., bid submission, evaluation milestones) in text  . These extracted events were then integrated into the existing process log of procurement cases. Human legal experts oversaw the mapping of extracted information to event types to ensure correctness. The enriched logs were then used for process mining analysis, revealing bottlenecks and timeline compliance issues that wouldn't be apparent without the text-derived events  . The results showed improved detection of delays and regulatory compliance checks in a multi-country dataset of tenders. This approach highlights the value of text analytics in domains where not all process steps are digitized in structured logs.",
       "inputs": [
@@ -852,7 +859,7 @@
     {
       "id": "screenshot-task-mining",
       "name": "Screenshot-Based Task Mining Framework (UI Log Enhancement)",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "collect",
       "short_description": "A framework that enriches user interaction (UI) logs with screenshot-derived features to uncover decision drivers in user behavior. By analyzing screenshots taken at each UI event, it identifies which on-screen elements influence the choices users make (which task variant to follow), providing explainable insights into human-in-the-loop processes  .",
       "algorithm_summary": "The framework captures a screenshot for every recorded UI event (click, keystroke, etc.). Computer vision techniques then extract visual features or identify UI elements (buttons, fields) present in the screenshot. By correlating these elements with the variation in subsequent user actions, the approach applies decision tree learning to model how screen context drives user decisions  . The decision tree is presented back to analysts with highlighted UI elements that serve as split criteria, making it clear, for example, that 'if a certain checkbox is visible, the user chooses path A vs B'. This provides a decision model overlay on the discovered process model. An evaluation showed that even with small logs, the approach could achieve high accuracy in explaining variant choices, though complex screens with many elements pose challenges  .",
       "inputs": [
@@ -910,7 +917,7 @@
     {
       "id": "visual-resource-analytics",
       "name": "Enhancing Process Mining with Visual Resource Analytics",
-      "pipeline_step": "enhance_visualization",
+      "pipeline_step": "performance_analysis",
       "short_description": "Presents a technique for visual analytics of the resource perspective in process mining. It integrates four resource-related metrics (allocation, performance, workload, capacity) and provides interactive visualizations and process model overlays to help analysts identify bottlenecks and inefficiencies related to human or machine resources in a process  .",
       "algorithm_summary": "The approach first computes various resource metrics from event logs (e.g., how tasks are allocated to resources, execution times per resource, concurrent workload, and utilization rates). It then introduces custom visualization components: for example, a heatmap calendar showing workload distribution, a graph overlay on the process model indicating capacity utilization at each activity, and interactive filters to drill down by resource  . The technique integrates these views so an analyst can cross-reference performance with allocation patterns. A user evaluation found that this visual approach improved accuracy in identifying resource-related issues versus looking at numeric outputs alone . Essentially, it extends process mining beyond control-flow by giving an intuitive visual summary of resource dynamics throughout the process.",
       "inputs": [
@@ -964,7 +971,7 @@
     {
       "id": "activity-discovery-text",
       "name": "Activity Discovery Tool (ADT) for Unstructured Textual Records",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "A tool (ADT) that locally analyzes confidential textual communication records (like emails or ticket comments) to discover process activities in an unsupervised manner. It converts these unstructured texts into structured event logs containing the activities (and related data) discussed, which can then augment a global process view without exposing sensitive content  .",
       "algorithm_summary": "ADT operates on free-form text belonging to a single user or a small group. It uses pattern mining and NLP to identify recurring phrases or sentences that likely correspond to actions (activities). Key steps: (1) Preprocess text (remove personal/sensitive info, tokenize); (2) Frequent pattern extraction to find candidate activity descriptions; (3) Clustering and synonym detection to consolidate different phrasings of the same activity  ; (4) Generate a structured local event log with these activities, including inferred case identifiers or timestamps if available. The tool is designed to run on the user's machine, addressing privacy by never sharing raw text. In a scenario example, ADT successfully revealed hidden process fragments (subprocesses conducted via email) that, when merged with system logs, gave a more complete process model  . This demonstrates how unstructured communication can be tapped for process insights while preserving confidentiality.",
       "inputs": [
@@ -1080,7 +1087,7 @@
     {
       "id": "multimodal-ppm-review",
       "name": "From Logs to Language and Vision: Integrating Multimodal Data into Predictive Process Monitoring",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "predictive_monitoring",
       "short_description": "A comprehensive review (2026) focusing on how predictive process monitoring (PPM) methods incorporate multimodal data sources (textual narratives, visual information, etc.). It highlights that most current PPM models rely only on structured event logs and discusses recent advances where unstructured data (like textual case descriptions or images) are fused to improve prediction accuracy of process outcomes  .",
       "algorithm_summary": "The review first outlines the baseline of PPM, which forecasts future process behavior from past events. It then identifies categories of multimodal integration: e.g., combining event logs with textual data (using embeddings or LLMs to encode text as features), or including image/video features for processes with visual steps. It summarizes about a dozen key works, their methods (such as early fusion vs. late fusion of data modalities), and performance improvements. One finding is that incorporating language (like textual case data) can significantly enhance predictions in customer service processes by providing context not in logs. It also notes challenges: data alignment, high dimensionality, and model complexity. The review concludes with recommendations for building datasets and benchmarks that include rich modalities for the PPM community  .",
       "inputs": [
@@ -1133,7 +1140,7 @@
     {
       "id": "iot-decision-mining",
       "name": "Decision Mining with IoT Time-Series Data (Feature-based)",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "predictive_monitoring",
       "short_description": "Explores how to discover decision rules in processes by leveraging IoT sensor time-series data. The approach automatically extracts features from time-series (e.g., temperature thresholds reached) and integrates them into decision mining algorithms to find rules that explain branching or outcomes in a process based on sensor readings  .",
       "algorithm_summary": "The method extends traditional decision mining (which typically uses case data attributes) by incorporating features derived from continuous sensor data. It uses automatic feature extraction techniques on time-series (such as global statistics, pattern detection, interval features) to create candidate variables  . These are then fed into a decision rule discovery algorithm (like a decision tree or rule mining algorithm) alongside normal case attributes. For example, in a manufacturing process, features like 'Max vibration level during activity X' or 'Temperature drop below Y before step Z' might be identified as predictors of whether a quality check passes or which path is taken. Scheibel & Rinderle-Ma's evaluation showed that including such sensor-based features improved the explainability of decisions in an assembly process, unveiling rules that purely IT-system data couldn't capture (e.g., a certain pressure pattern leads to rework)  .",
       "inputs": [
@@ -1356,7 +1363,7 @@
     {
       "id": "email-process-fragments",
       "name": "Process Fragments Discovery from Emails: Functional, Data, and Behavioral Perspectives",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Presents an unsupervised approach to discover parts of business processes (process fragments) from email logs, considering multiple perspectives: what activities are performed (functional), how they sequence (behavioral), and what information (data/artifacts) is involved. It addresses challenges like one email potentially containing multiple activities and lacking explicit case identifiers  .",
       "algorithm_summary": "The approach comprises three main phases: (1) Email preprocessing: cleaning and structuring raw email text and metadata; (2) Event and entity discovery: using pattern mining and NLP, it identifies candidate activities mentioned in email bodies (possibly multiple per email) and extracts related data entities (artifacts) and actors from the text  ; (3) Fragment construction: clustering related activities and artifacts into process fragments (subprocesses) and determining behavioral relations (e.g., sequence constraints) between them using identified temporal cues or speech act types (like 'request', 'inform' in the email content)  . The outcome is a set of event logs or models for these fragments, which can be analyzed or merged with existing logs. The method was validated on the Enron email dataset, successfully discovering subprocesses (like negotiation threads) and their internal order, which align with actual business scenarios embedded in the email communication  .",
       "inputs": [
@@ -1575,7 +1582,7 @@
     {
       "id": "exoar-llm-text",
       "name": "ExOAR: Expert-Guided Object and Activity Recognition from Textual Data",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Proposes a human-in-the-loop approach leveraging Large Language Models (LLMs) to extract object-centric event logs from textual sources (e.g., clinical notes, support tickets). It addresses the 'elusive case' problem by identifying multiple object types and instances from text (with expert validation) and assigning activities to these objects, producing an OCEL (Object-Centric Event Log) for further analysis  .",
       "algorithm_summary": "The ExOAR framework iteratively refines event log extraction: Initially, an LLM is prompted with textual data to propose candidate objects (case notions) and activities. Because LLM outputs can be inconsistent, domain experts review and correct the suggested object types and key terms. Then, using the curated knowledge, the LLM or a rule-based extractor processes all documents to tag occurrences of those objects and activities, linking them together. It results in events that can have multiple object references (for example, in a support ticket, linking a 'user' object and a 'device' object to a 'reboot' activity)  . The process repeats if new objects or actions emerge. This approach significantly improves case recognition in unstructured logs: an academic department case study (with emails about courses, projects, etc.) showed ExOAR could discover multiple case types (course, project) and properly attribute events to them, outperforming single-case assumption methods  .",
       "inputs": [
@@ -1629,7 +1636,7 @@
     {
       "id": "llm-process-mining",
       "name": "Leveraging Large Language Models for Process Mining (Technical Report)",
-      "pipeline_step": "enhance_visualization",
+      "pipeline_step": "conformance_checking",
       "short_description": "A technical exploration of how LLMs (like GPT-4) can interact with process mining artifacts. It focuses on translating process models and event logs into textual formats and querying them, demonstrating LLMs' understanding of process semantics (both procedural and declarative) and even fairness concepts in logs  .",
       "algorithm_summary": "The report examines multiple prompting strategies: direct Q&A about process models, multi-turn dialog to drill down into log insights, and generating database queries from natural language that can retrieve specific log data  . Two major LLMs (GPT-4 and Bard) were tested on tasks like explaining a discovered process model in plain language, identifying deviations or potential biases (fairness issues) from event logs, and answering performance questions. The results indicated that LLMs, when given a well-structured textual description of the process or log, can reason about it surprisingly well (e.g., correctly identifying if a certain path is more common, or if certain cases violate a rule)  . However, they occasionally produced incorrect answers (hallucinations) when the prompt was ambiguous or context was insufficient. The report suggests that LLMs could become a natural language interface for process mining tools, helping stakeholders query processes without needing technical knowledge, while cautioning that validation of LLM outputs remains necessary.",
       "inputs": [
@@ -1685,7 +1692,7 @@
     {
       "id": "xpm-exogenous-data",
       "name": "xPM: Enhancing Exogenous Data Visibility in Process Mining",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_enhancement",
       "short_description": "Proposes a framework (xPM) to integrate exogenous data sources (data not captured in standard event logs, e.g., environmental or IoT context data) into predictive process monitoring. It improves the visibility of external factors by linking them to ongoing process cases, aiming to increase prediction accuracy and situational awareness.",
       "algorithm_summary": "The xPM approach identifies external data streams relevant to process performance (such as weather data for logistics processes or social media sentiment for incident management). It then attaches these 'exogenous' features to running cases by temporal correlation or matching metadata. Using this enriched event stream, predictive models (like those for remaining time or risk of SLA breach) are trained. The inclusion of external variables often reveals hidden influences (for instance, weather events causing delays) and leads to more accurate predictions. The framework includes feedback mechanisms to continuously update the set of external features considered, and visualization components to alert users when an external factor is significantly affecting process KPIs.",
       "inputs": [
@@ -1792,7 +1799,7 @@
     {
       "id": "deweerdt-2012-incident-clustering",
       "name": "Incident Process Discovery via Trace Clustering and Text Mining",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Combines trace clustering with text mining of incident descriptions to discover more insightful process models in incident management.",
       "algorithm_summary": "The approach first applies text mining on incident ticket descriptions to identify categories or topics. Then trace clustering groups event traces by these text-derived topics, followed by process discovery on each cluster to yield simpler, more specific models.",
       "inputs": [
@@ -1845,7 +1852,7 @@
     {
       "id": "banziger-2018-crm-text",
       "name": "CRM Unstructured Text Process Discovery",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Framework to discover business process models from CRM systems by leveraging unstructured text fields.",
       "algorithm_summary": "Textual data from CRM records (e.g., customer interaction notes) are analyzed via NLP to identify activities. These activities are aligned with timestamps and case identifiers to construct an event log. Process discovery algorithms then derive a process model from the log.",
       "inputs": [
@@ -1898,7 +1905,7 @@
     {
       "id": "jlailaty-2017-email-mining",
       "name": "Supervised Email Activity Mining",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "A method to identify business process activities from enterprise email logs using supervised techniques.",
       "algorithm_summary": "Emails are parsed and categorized to detect mentions of business activities. The approach relies on training data or rules to tag email content with activity labels. Identified activities are then ordered by timestamps to form event sequences for process mining.",
       "inputs": [
@@ -1951,7 +1958,7 @@
     {
       "id": "elleuch-2023-email-fragments",
       "name": "Unsupervised Email Process Fragment Discovery",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Discovers process fragments (activities and data) from unstructured email logs in an unsupervised manner, covering functional, data, and behavioral perspectives.",
       "algorithm_summary": "The approach detects 'speech acts' in emails to infer the intent (e.g., request, confirm). It clusters email content to find overlapping groups of activities and artifacts, thereby identifying process fragments. Finally, it mines sequencing constraints among these inferred event types to reconstruct the behavioral process perspective. The method does not require labeled data and is validated on a public email corpus.",
       "inputs": [
@@ -2006,7 +2013,7 @@
     {
       "id": "gupta-2020-incident-comments",
       "name": "Keyphrase-Based Incident Process Enrichment",
-      "pipeline_step": "preprocess",
+      "pipeline_step": "collect",
       "short_description": "Enriches incident management event logs by extracting key phrases from ticket comments to better represent underlying process interactions.",
       "algorithm_summary": "Comments in incident tickets are processed with a graph-based keyphrase extraction. Important key phrases (e.g., 'Need Info', 'Change Value') are identified and added as attributes or new events in the incident log. This enriched event log provides more context for subsequent process mining, improving the analysis of incident management processes.",
       "inputs": [
@@ -2062,7 +2069,7 @@
     {
       "id": "zhu-2019-svn-activity",
       "name": "Real-Time SVN Log Activity Mining",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Automatically identifies software development activities from SVN repository logs in real-time using a Naive Bayes classifier.",
       "algorithm_summary": "The method monitors version control (SVN) commit logs and applies a trained Naive Bayes classifier to categorize each commit message into a predefined activity type (e.g., design, coding, testing). It then builds an event stream of these categorized activities for process mining. The approach is designed to operate online, adding events as commits occur.",
       "inputs": [
@@ -2171,7 +2178,7 @@
     {
       "id": "knoch-2020-video2model",
       "name": "Video-to-Model Unsupervised Trace Extraction",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Unsupervised approach to extract process traces from videos of manual assembly processes, enabling process discovery and conformance checking.",
       "algorithm_summary": "Video recordings of a manual assembly task are processed to detect and recognize recurring human actions or steps (using computer vision techniques like object detection or motion analysis). Each recognized action becomes an event in a trace. The method automatically segments the video into a sequence of events (trace) without prior training, and multiple video instances yield multiple traces. These traces are then used for standard process discovery and conformance checking against expected models.",
       "inputs": [
@@ -2227,7 +2234,7 @@
     {
       "id": "kratsch-2025-video-architecture",
       "name": "OCRAUD Reference Architecture for Unstructured Data",
-      "pipeline_step": "enhance_visualization",
+      "pipeline_step": "process_enhancement",
       "short_description": "An object-centric reference architecture (OCRAUD) guiding the integration of unstructured data (like video and sensor information) with traditional event logs to enhance process mining analyses.",
       "algorithm_summary": "OCRAUD is a conceptual multi-layer architecture rather than a single algorithm. It outlines how to ingest unstructured data (e.g., video frames, sensor readings) alongside standard event logs, map them to object-centric event structures, and visualize or analyze combined data. The approach was designed via design science: expert interviews and prototype development demonstrate how video and sensor data can be incorporated to fill in process \"blind spots\". It includes guidance for aligning events from unstructured sources with cases/objects in the process and suggests software components for analysis and visualization.",
       "inputs": [
@@ -2291,7 +2298,7 @@
     {
       "id": "fichtner-2024-image-arm",
       "name": "Association Rule Mining for Image-Based Process Details",
-      "pipeline_step": "enhance_visualization",
+      "pipeline_step": "process_enhancement",
       "short_description": "Extracts Relevant Process Details (RPDs) from images produced during process execution using association rule mining, to augment and optimize process models.",
       "algorithm_summary": "Images captured as part of a process (e.g., photos of intermediate products or configurations) are analyzed to detect features or attributes. The approach applies association rule mining on those image-derived features to find frequent co-occurring patterns (RPDs) that impact the process. These rules highlight critical settings or configurations. The identified RPDs are then linked back to the process model as additional detail (e.g., decision points or annotations), improving the model's reflection of reality. The method is validated in manufacturing pick-and-place scenarios with limited data, showing it works without large training sets.",
       "inputs": [
@@ -2341,7 +2348,7 @@
     {
       "id": "van-eck-2016-smart-sensor",
       "name": "Smart Product Sensor Event Abstraction",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "A technique to enable process mining on raw sensor data from smart products by abstracting sensor readings into human-level activities and grouping them per process instance.",
       "algorithm_summary": "The method defines mapping rules to interpret low-level IoT sensor signals (e.g., temperature, motion) as instances of human activities. It addresses two key challenges: translating continuous sensor measurements into discrete events (activity recognition), and correlating these events to specific process instances (case grouping). By solving these, the approach produces event logs suitable for process mining from streams of sensor data.",
       "inputs": [
@@ -2395,7 +2402,7 @@
     {
       "id": "khowaja-2020-caphar",
       "name": "CAPHAR: Context-Aware Human Activity Recognition",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "A personalized human activity recognition framework (CAPHAR) that learns high-level activities from low-level sensor actions using associative learning, incorporating user context.",
       "algorithm_summary": "CAPHAR computes class association rules between primitive sensor events (low-level actions) and defined high-level activities for each user. It uses similarity measures to transfer knowledge of activity patterns from existing users to new users, allowing personalized activity recognition without extensive new training data. The result is an abstraction of raw sensor event streams into labeled human activities, tuned to individual behavior.",
       "inputs": [
@@ -2448,7 +2455,7 @@
     {
       "id": "husom-2022-udava",
       "name": "UDAVA: Unsupervised Sensor Data Validation Pipeline",
-      "pipeline_step": "preprocess",
+      "pipeline_step": "collect",
       "short_description": "UDAVA is a pipeline that uses unsupervised learning and process mining techniques to clean and validate industrial IoT sensor data by detecting behavioral patterns and anomalies.",
       "algorithm_summary": "UDAVA extracts feature vectors from sliding windows of sensor time-series data and performs clustering to identify common behavior patterns. Each time window is labeled according to the cluster it falls into, effectively segmenting the sensor stream. A deviation score is computed for each segment to detect outliers. The pipeline integrates process discovery and conformance checking on the clustered sequence to further highlight subtle process anomalies. The outcome is an annotated sensor log where unusual segments are flagged, improving data quality for subsequent mining.",
       "inputs": [
@@ -2504,7 +2511,7 @@
     {
       "id": "folino-2015-incident-prediction",
       "name": "Incident Ticket Resolution Time Prediction",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "predictive_monitoring",
       "short_description": "Applies text mining and process mining to predict the resolution time of incident management tickets using both structured log data and textual descriptions.",
       "algorithm_summary": "This approach enhances incident event logs with features extracted from textual incident descriptions (e.g., categorizing ticket text via NLP). Then, it trains a predictive model (such as regression or classification) to estimate the time to resolve a ticket, using both the process-related features (event sequences) and text-derived features. The method provides predictions that can be used for SLA management and process improvement.",
       "inputs": [
@@ -2557,7 +2564,7 @@
     {
       "id": "teinemaa-2016-predictive-nlp",
       "name": "Predictive Process Monitoring with Textual Data",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "predictive_monitoring",
       "short_description": "Integrates unstructured textual data into predictive process monitoring to improve outcome predictions of running cases.",
       "algorithm_summary": "This method augments event logs with textual attributes (e.g., incident descriptions, customer feedback). It uses text preprocessing (like TF-IDF or word embeddings) to convert these attributes into numeric features. These are combined with traditional process state features (like remaining time, activity count) and fed into machine learning models (e.g., Random Forest or neural network) to predict a target outcome (such as case completion time or probability of breach). The approach was evaluated to show that including text features improves prediction accuracy.",
       "inputs": [
@@ -2610,7 +2617,7 @@
     {
       "id": "tang-2021-text-bottleneck",
       "name": "Text-Based Activity Extraction for Bottleneck Analysis",
-      "pipeline_step": "abstract_aggregate",
+      "pipeline_step": "collect",
       "short_description": "Identifies and extracts activities from textual logs or reports to uncover process bottlenecks and inefficiencies.",
       "algorithm_summary": "The method parses unstructured textual records (such as work logs or helpdesk notes) to detect and timestamp activities. It then constructs process traces from these extracted activities. By analyzing the resulting event sequences, it highlights bottlenecks (e.g., stages with long waiting times or high frequency of delays). Techniques include keyword spotting or classification to find relevant activities in text, and process mining metrics to find bottlenecks in the derived event log.",
       "inputs": [
@@ -2661,7 +2668,7 @@
     {
       "id": "holstrup-2020-conversation-mining",
       "name": "Process Mining for Information-Seeking Conversations",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Analyzes text-based information-seeking conversations (e.g., chat or forum Q&As) with process mining to discover knowledge-sharing processes.",
       "algorithm_summary": "Conversation logs (e.g., chat transcripts) are first structured by identifying turns and classifying messages by type (question, answer, acknowledgement). The method then creates an event log where each conversation is a case and each message (or set of messages) is an event, labeled by its role in the information-seeking process. Process mining is applied to these logs to visualize and analyze the typical patterns of how information is requested and provided. This can reveal common paths and loops in Q&A interactions, as well as performance measures like response times.",
       "inputs": [
@@ -2713,7 +2720,7 @@
     {
       "id": "chiudinelli-2020-clinical-text-patterns",
       "name": "Frequent Event Pattern Mining from Clinical Narratives",
-      "pipeline_step": "apply_mining",
+      "pipeline_step": "process_discovery",
       "short_description": "Derives patient care process flows by mining frequent activity patterns from unstructured clinical text (e.g., medical notes or reports).",
       "algorithm_summary": "Unstructured clinical documents are processed with NLP to identify mentions of clinical activities or events (e.g., procedures, medications). These identified events (with their timings or sequence in the narrative) are abstracted into an event log for a cohort of patients. A frequent pattern mining algorithm is then applied to this collection of event sequences to find common sub-processes or pathways (for example, typical treatment sequences for a condition). This helps outline prevalent patient journey models without relying on structured logs.",
       "inputs": [

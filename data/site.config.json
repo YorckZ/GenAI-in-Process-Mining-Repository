@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Process Mining Methods",
-    "subtitle": "for Unstructured Data",
+    "title": "Generative AI for Process Mining",
+    "subtitle": "A structured Literature Review",
     "logoText": "PM",
     "description": "Interactive visualization of process mining methods for unstructured data.",
     "favicon": "/favicon.svg",
@@ -21,51 +21,58 @@
     "steps": [
       {
         "id": "collect",
-        "name": "Collect",
-        "description": "Data collection and integration",
+        "name": "Event Log Generation",
+        "description": "Generate event logs from source data",
         "order": 1,
         "color": "#bf616a"
       },
       {
-        "id": "preprocess",
-        "name": "Preprocess",
-        "description": "Data cleaning and pre-processing",
+        "id": "action_oriented",
+        "name": "Action-Oriented Process Mining",
+        "description": "Use process insights to trigger actions",
         "order": 2,
         "color": "#d08770"
       },
       {
-        "id": "abstract_aggregate",
-        "name": "Abstract & Aggregate",
-        "description": "Event abstraction and aggregation from raw data",
+        "id": "conformance_checking",
+        "name": "Conformance Checking",
+        "description": "Compare observed behavior with a reference process",
         "order": 3,
         "color": "#ebcb8b"
       },
       {
-        "id": "correlate_cases",
-        "name": "Correlate Cases",
-        "description": "Case correlation and integration of multiple sources",
+        "id": "performance_analysis",
+        "name": "Performance Analysis",
+        "description": "Analyze process timing, bottlenecks, and resource use",
         "order": 4,
         "color": "#a3be8c"
       },
       {
-        "id": "apply_mining",
-        "name": "Apply Mining",
-        "description": "Process mining analysis (discovery, conformance, etc.)",
+        "id": "predictive_monitoring",
+        "name": "Predictive Process Monitoring",
+        "description": "Predict outcomes of ongoing processes",
         "order": 5,
         "color": "#b48ead"
       },
       {
-        "id": "enhance_visualization",
-        "name": "Enhance & Visualize",
-        "description": "Visualization and user-interaction enhancements",
+        "id": "process_discovery",
+        "name": "Process Discovery",
+        "description": "Discover process models and patterns from observed behavior",
         "order": 6,
         "color": "#88c0d0"
+      },
+      {
+        "id": "process_enhancement",
+        "name": "Process Enhancement",
+        "description": "Enrich process data, models, and visualizations",
+        "order": 7,
+        "color": "#8fbcbb"
       }
     ],
 
     "labels": {
-      "stepsTitle": "Pipeline Overview",
-      "stepsHint": "Click a step to filter entries",
+      "stepsTitle": "Process Mining Overview",
+      "stepsHint": "Select Event Log Generation or an activity to filter entries",
       "landscapeTitle": "Entry Landscape",
       "landscapeDescription": "Explore entries by publication year and automation level. Hover for details, click to view.",
       "graphTitle": "Relationship Graph",

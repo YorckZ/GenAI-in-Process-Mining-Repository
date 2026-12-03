@@ -29,7 +29,7 @@ function StatsRow() {
       </div>
       <div className="stats-row__divider" />
       <div className="stats-row__item">
-        <span className="stats-row__value">{Object.keys(stats.stepCounts).length}</span>
+        <span className="stats-row__value">{config?.visualization?.steps?.length ?? Object.keys(stats.stepCounts).length}</span>
         <span className="stats-row__label">steps</span>
       </div>
       {Object.keys(stats.fieldCounts).length > 0 && (
