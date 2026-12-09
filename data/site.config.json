@@ -10,9 +10,9 @@
   },
 
   "navigation": [
-    { "label": "Explorer", "path": "/", "enabled": true },
-    { "label": "Graph", "path": "/relationships", "enabled": true },
-    { "label": "About", "path": "/about", "enabled": true }
+    { "label": "Explorer", "path": "/", "enabled": false },
+    { "label": "Graph", "path": "/relationships", "enabled": false },
+    { "label": "About", "path": "/about", "enabled": false }
   ],
 
   "visualization": {
