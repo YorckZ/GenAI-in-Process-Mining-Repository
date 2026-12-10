@@ -1,6 +1,6 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import { createLandscapeVisualization } from '@/viz/LandscapeViz';
-import { useAppState, useAppDispatch, actions } from '@/lib';
+import { useAppState, useAppDispatch, actions, getSiteConfig } from '@/lib';
 import { useNavigate } from 'react-router-dom';
 
 /**
@@ -12,8 +12,7 @@ export default function LandscapeVisualization() {
   const { data, selectedStep, selectedMethodId, filteredMethods } = useAppState();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const [colorBy, setColorBy] = useState('modality');
-  const [yAxis, setYAxis] = useState('maturity');
+  const yearRange = getSiteConfig()?.visualization?.landscape?.yearRange;
 
   useEffect(() => {
     if (!containerRef.current || !data) return;
@@ -36,8 +35,7 @@ export default function LandscapeVisualization() {
         height: 320,
         selectedMethodId,
         highlightedStep: selectedStep,
-        colorBy,
-        yAxis,
+        yearRange,
         onMethodClick: (methodId) => {
           navigate(`/methods/${methodId}`);
         },
@@ -56,7 +54,7 @@ export default function LandscapeVisualization() {
         vizRef.current.destroy();
       }
     };
-  }, [data, filteredMethods, colorBy, yAxis]);
+  }, [data, filteredMethods, yearRange]);
 
   useEffect(() => {
     if (vizRef.current) {
@@ -81,8 +79,7 @@ export default function LandscapeVisualization() {
           height: 320,
           selectedMethodId,
           highlightedStep: selectedStep,
-          colorBy,
-          yAxis,
+          yearRange,
           onMethodClick: (methodId) => {
             navigate(`/methods/${methodId}`);
           },
@@ -95,7 +92,7 @@ export default function LandscapeVisualization() {
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [data, filteredMethods, colorBy, yAxis, selectedMethodId, selectedStep, dispatch, navigate]);
+  }, [data, filteredMethods, yearRange, selectedMethodId, selectedStep, dispatch, navigate]);
 
   if (!data) return null;
 
@@ -103,8 +100,8 @@ export default function LandscapeVisualization() {
     <div
       ref={containerRef}
       role="figure"
-      aria-label="Interactive scatter plot showing methods by pipeline step and maturity"
-      style={{ width: '100%', minHeight: '320px' }}
+      aria-label={yearRange ? 'Papers by process mining task and publication year' : 'Methods by pipeline step and maturity'}
+      style={{ width: '100%', minHeight: '320px', position: 'relative', overflowX: 'auto' }}
     />
   );
 }

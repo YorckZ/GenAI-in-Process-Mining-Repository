@@ -54,7 +54,7 @@ export function createLandscapeVisualization(container, data, options = {}) {
   }
 
   const {
-    width = containerWidth,
+    width: requestedWidth = containerWidth,
     height = options.height || 320,
     onMethodClick = () => {},
     onMethodHover = () => {},
@@ -62,11 +62,17 @@ export function createLandscapeVisualization(container, data, options = {}) {
     highlightedStep = null,
     colorBy = 'modality',
     yAxis = 'maturity',
+    yearRange,
   } = options;
 
   d3.select(container).selectAll('*').remove();
 
-  const margin = { top: 24, right: 120, bottom: 50, left: 60 };
+  const taskColumns = [...data.pipelineSteps];
+  if (yearRange) taskColumns.push({ id: null, name: 'Unassigned', order: taskColumns.length + 1 });
+  const margin = yearRange
+    ? { top: 24, right: 16, bottom: 70, left: 64 }
+    : { top: 24, right: 120, bottom: 50, left: 60 };
+  const width = yearRange ? Math.max(requestedWidth, 100 * taskColumns.length + margin.left + margin.right) : requestedWidth;
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -76,34 +82,57 @@ export function createLandscapeVisualization(container, data, options = {}) {
     .attr('width', width)
     .attr('height', height)
     .attr('viewBox', `0 0 ${width} ${height}`)
-    .attr('role', 'img')
-    .attr('aria-label', 'Method landscape visualization')
+    .attr('role', 'group')
+    .attr('aria-label', yearRange ? 'Papers by task and publication year' : 'Method landscape visualization')
     .style('font-family', 'Inter, -apple-system, BlinkMacSystemFont, sans-serif');
 
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
 
   // Prepare data
-  const methods = data.methods.map((m) => ({
+  const tasksById = new Map(taskColumns.map((task) => [task.id, task]));
+  const methods = data.methods.filter((method) => {
+    const year = method.references?.year;
+    return !yearRange || (year >= yearRange[0] && year <= yearRange[1]);
+  }).map((m) => ({
     ...m,
-    stepOrder: data.pipelineSteps.find((s) => s.id === m.pipeline_step)?.order || 0,
+    task: tasksById.get(m.pipeline_step) || tasksById.get(null),
+    stepOrder: (tasksById.get(m.pipeline_step) || tasksById.get(null))?.order || 0,
+    year: m.references?.year,
     maturityValue: MATURITY_ORDER[m.maturity] ?? 1,
     automationValue: AUTOMATION_ORDER[m.automation_level] ?? 1,
-    primaryModality: m.modalities[0] || 'mixed',
+    primaryModality: m.modalities?.[0] || 'mixed',
   }));
 
   // Scales
   const xScale = d3
     .scaleLinear()
-    .domain([0.5, data.pipelineSteps.length + 0.5])
+    .domain([0.5, taskColumns.length + 0.5])
     .range([0, innerWidth]);
 
-  const yDomain = yAxis === 'maturity' ? [0, 3] : [0, 2];
-  const yLabels = yAxis === 'maturity' ? MATURITY_LABELS : { 0: 'Manual', 1: 'Semi-Auto', 2: 'Automated' };
+  const yDomain = yearRange
+    ? [yearRange[0] - 0.4, yearRange[1] + 0.4]
+    : yAxis === 'maturity' ? [0, 3] : [0, 2];
+  const yLabels = yearRange
+    ? Object.fromEntries(d3.range(yearRange[0], yearRange[1] + 1).map((year) => [year, year]))
+    : yAxis === 'maturity' ? MATURITY_LABELS : { 0: 'Manual', 1: 'Semi-Auto', 2: 'Automated' };
 
   const yScale = d3.scaleLinear().domain(yDomain).range([innerHeight, 0]);
 
-  // Add jitter
-  const jitteredMethods = methods.map((m) => {
+  // Pack papers within each task/year cell to keep individual points selectable.
+  const jitteredMethods = yearRange ? [...d3.group(methods, (m) => m.stepOrder, (m) => m.year)]
+    .flatMap(([stepOrder, byYear]) => [...byYear].flatMap(([year, papers]) => {
+      const columns = Math.min(7, papers.length);
+      const rows = Math.ceil(papers.length / columns);
+      return papers.map((paper, index) => {
+        const row = Math.floor(index / columns);
+        const rowLength = Math.min(columns, papers.length - row * columns);
+        return {
+          ...paper,
+          cx: xScale(stepOrder) + ((index % columns) - (rowLength - 1) / 2) * 12,
+          cy: yScale(year) + (row - (rows - 1) / 2) * 12,
+        };
+      });
+    })) : methods.map((m) => {
     const jitterX = (Math.random() - 0.5) * 0.5;
     const jitterY = (Math.random() - 0.5) * 0.35;
     return {
@@ -136,8 +165,21 @@ export function createLandscapeVisualization(container, data, options = {}) {
     .attr('class', 'x-axis')
     .attr('transform', `translate(0,${innerHeight})`);
 
-  data.pipelineSteps.forEach((step) => {
+  taskColumns.forEach((step) => {
     const xPos = xScale(step.order);
+    if (yearRange) {
+      const label = xAxisGroup.append('text')
+        .attr('x', xPos)
+        .attr('y', 16)
+        .attr('text-anchor', 'middle')
+        .attr('fill', step.color || TOKENS.textMuted)
+        .attr('font-size', '11px');
+      label.selectAll('tspan').data(step.name.split(' ')).join('tspan')
+        .attr('x', xPos)
+        .attr('dy', (word, index) => index ? 12 : 0)
+        .text((word) => word);
+      return;
+    }
     
     // Step name (shortened)
     xAxisGroup
@@ -187,7 +229,7 @@ export function createLandscapeVisualization(container, data, options = {}) {
     .attr('fill', TOKENS.textMuted)
     .attr('font-size', '11px')
     .attr('font-weight', '500')
-    .text(yAxis === 'maturity' ? 'Maturity Level' : 'Automation Level');
+    .text(yearRange ? 'Publication Year' : yAxis === 'maturity' ? 'Maturity Level' : 'Automation Level');
 
   // Tooltip - refined styling
   const tooltip = d3
@@ -218,13 +260,17 @@ export function createLandscapeVisualization(container, data, options = {}) {
     .attr('transform', (d) => `translate(${d.cx},${d.cy})`)
     .style('cursor', 'pointer')
     .attr('role', 'button')
-    .attr('tabindex', 0);
+    .attr('tabindex', 0)
+    .attr('aria-label', (d) => yearRange ? `${d.name}, ${d.task.name}, ${d.year}` : d.name);
+
+  const pointRadius = yearRange ? 4.5 : 10;
 
   // Method circles - smaller, more refined
-  methodPoints
+  const circles = methodPoints
     .append('circle')
-    .attr('r', 0)
+    .attr('r', yearRange ? pointRadius : 0)
     .attr('fill', (d) => {
+      if (yearRange) return d.task.color || TOKENS.textMuted;
       if (colorBy === 'modality') {
         return MODALITY_COLORS[d.primaryModality] || MODALITY_COLORS.mixed;
       }
@@ -235,11 +281,11 @@ export function createLandscapeVisualization(container, data, options = {}) {
     .attr('opacity', (d) => {
       if (highlightedStep && d.pipeline_step !== highlightedStep) return 0.25;
       return 0.85;
-    })
-    .transition()
-    .duration(400)
-    .delay((d, i) => i * 15)
-    .attr('r', 10);
+    });
+
+  if (!yearRange) {
+    circles.transition().duration(400).delay((d, i) => i * 15).attr('r', pointRadius);
+  }
 
   // Interactions
   methodPoints
@@ -247,35 +293,30 @@ export function createLandscapeVisualization(container, data, options = {}) {
       d3.select(this).select('circle')
         .transition()
         .duration(100)
-        .attr('r', 12)
+        .attr('r', pointRadius + 2)
         .attr('stroke', TOKENS.text)
         .attr('opacity', 1);
 
-      tooltip
-        .style('visibility', 'visible')
-        .html(`
-          <div style="font-weight: 500; margin-bottom: 4px;">${d.name}</div>
-          <div style="font-size: 11px; color: ${TOKENS.textMuted}; margin-bottom: 6px;">
-            ${d.pipeline_step.replace('_', ' ')} · ${d.references?.year || 'N/A'}
-          </div>
-          <div style="font-size: 11px; color: ${TOKENS.textSecondary};">
-            ${d.modalities.join(', ')}
-          </div>
-        `);
+      tooltip.style('visibility', 'visible').text('');
+      tooltip.append('div').style('font-weight', '500').text(d.name);
+      tooltip.append('div').style('color', TOKENS.textMuted)
+        .text(`${d.task?.name || 'Unassigned'} · ${d.year || 'N/A'}`);
+      if (!yearRange) tooltip.append('div').text(d.modalities?.join(', ') || '');
 
       onMethodHover(d.id);
     })
     .on('mousemove', function (event) {
       const containerRect = container.getBoundingClientRect();
       tooltip
-        .style('left', event.clientX - containerRect.left + 12 + 'px')
+        .style('left', Math.min(event.clientX - containerRect.left + 12,
+          Math.max(0, container.clientWidth - tooltip.node().offsetWidth)) + container.scrollLeft + 'px')
         .style('top', event.clientY - containerRect.top - 8 + 'px');
     })
     .on('mouseleave', function (event, d) {
       d3.select(this).select('circle')
         .transition()
         .duration(100)
-        .attr('r', 10)
+        .attr('r', pointRadius)
         .attr('stroke', 'transparent')
         .attr('opacity', highlightedStep && d.pipeline_step !== highlightedStep ? 0.25 : 0.85);
 
@@ -329,6 +370,7 @@ export function createLandscapeVisualization(container, data, options = {}) {
       .attr('font-size', '10px')
       .text(key.replace('_', ' '));
   });
+  if (yearRange) legendGroup.remove();
 
   function update(newOptions = {}) {
     const { selectedMethodId: newSelected, highlightedStep: newHighlight } = newOptions;

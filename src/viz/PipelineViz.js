@@ -242,6 +242,7 @@ export function createPipelineVisualization(container, data, options = {}) {
   // Count methods per modality in the collect step
   const collectMethods = data.methods.filter(m => m.pipeline_step === 'collect');
   const totalCollectCount = collectMethods.length;
+  const hasModalityData = collectMethods.some((method) => method.modalities?.length);
   const modalityCounts = {};
   DATA_SOURCES.forEach(source => {
     modalityCounts[source.id] = collectMethods.filter(m => 
@@ -260,7 +261,7 @@ export function createPipelineVisualization(container, data, options = {}) {
   ];
 
   // Create data source nodes with grid positions and method counts
-  const dataSourceNodes = DATA_SOURCES.map((source, i) => ({
+  const dataSourceNodes = (hasModalityData ? DATA_SOURCES : []).map((source, i) => ({
     ...source,
     x: baseX + dataSourcePositions[i].xOffset,
     y: dataSourceStartY + dataSourcePositions[i].yOffset,
@@ -294,7 +295,7 @@ export function createPipelineVisualization(container, data, options = {}) {
     .attr('height', collectCardHeight - 70)
     .attr('href', `${BASE_PATH}Picture 1.png`)
     .attr('preserveAspectRatio', 'xMidYMid meet')
-    .attr('opacity', 0.12)
+    .attr('opacity', hasModalityData ? 0.12 : 1)
     .style('pointer-events', 'none');
 
   // Card title at top
@@ -316,7 +317,7 @@ export function createPipelineVisualization(container, data, options = {}) {
     .attr('text-anchor', 'middle')
     .attr('fill', TOKENS.textMuted)
     .attr('font-size', '10px')
-    .text('Real-World Data');
+    .text(hasModalityData ? 'Real-World Data' : '');
 
   // Total method count badge at bottom
   const collectBadgeY = collectCardHeight - 28;
@@ -473,7 +474,7 @@ export function createPipelineVisualization(container, data, options = {}) {
     .attr('transform', (d) => `translate(${d.x},${d.y})`)
     .attr('role', 'button')
     .attr('tabindex', 0)
-    .attr('aria-label', (d) => `${d.name}: ${d.methodCount} methods`)
+    .attr('aria-label', (d) => `${d.name}: ${d.methodCount} ${getSiteConfig()?.visualization?.labels?.entryPlural || 'entries'}`)
     .style('cursor', 'pointer');
 
   // Card background with Aurora border

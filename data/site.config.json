@@ -3,21 +3,30 @@
     "title": "Generative AI for Process Mining",
     "subtitle": "A structured Literature Review",
     "logoText": "PM",
-    "description": "Interactive visualization of process mining methods for unstructured data.",
+    "description": "Explore the literature on generative AI in process mining.",
     "favicon": "/favicon.svg",
     "footer": "",
     "basePath": "/"
   },
-
   "navigation": [
-    { "label": "Explorer", "path": "/", "enabled": false },
-    { "label": "Graph", "path": "/relationships", "enabled": false },
-    { "label": "About", "path": "/about", "enabled": false }
+    {
+      "label": "Explorer",
+      "path": "/",
+      "enabled": false
+    },
+    {
+      "label": "Graph",
+      "path": "/relationships",
+      "enabled": false
+    },
+    {
+      "label": "About",
+      "path": "/about",
+      "enabled": false
+    }
   ],
-
   "visualization": {
     "preset": "pipeline",
-
     "steps": [
       {
         "id": "collect",
@@ -69,45 +78,43 @@
         "color": "#8fbcbb"
       }
     ],
-
+    "landscape": {
+      "yearRange": [2023, 2026]
+    },
     "labels": {
       "stepsTitle": "Process Mining Overview",
       "stepsHint": "Select Event Log Generation or an activity to filter entries",
       "landscapeTitle": "Entry Landscape",
-      "landscapeDescription": "Explore entries by publication year and automation level. Hover for details, click to view.",
+      "landscapeDescription": "Explore papers by process mining task and publication year (2023–2026). Select a point to open the paper.",
       "graphTitle": "Relationship Graph",
       "graphDescription": "Explore connections between entries based on shared characteristics and computed similarity.",
-      "entrySingular": "method",
-      "entryPlural": "methods"
+      "entrySingular": "Paper",
+      "entryPlural": "Papers"
     }
   },
-
   "data": {
     "file": "data/methods.json",
     "entryKey": "methods",
-
-    "requiredFields": ["id", "name", "step", "short_description", "references"],
-
+    "requiredFields": [
+      "id",
+      "name",
+      "step",
+      "short_description",
+      "references"
+    ],
     "fields": [
-      {
-        "key": "id",
-        "type": "id",
-        "label": "ID",
-        "showInList": false,
-        "showInDetail": false
-      },
       {
         "key": "name",
         "type": "text",
         "label": "Title",
         "showInList": true,
         "showInDetail": true,
-        "searchWeight": 0.4
+        "searchWeight": 0.5
       },
       {
         "key": "step",
         "type": "step",
-        "label": "Step",
+        "label": "Task",
         "sourceField": "pipeline_step",
         "showInList": true,
         "showInDetail": true
@@ -115,62 +122,10 @@
       {
         "key": "short_description",
         "type": "text",
-        "label": "Description",
+        "label": "Problem",
         "showInList": true,
         "showInDetail": true,
         "searchWeight": 0.2
-      },
-      {
-        "key": "algorithm_summary",
-        "type": "longtext",
-        "label": "Algorithm Summary",
-        "showInList": false,
-        "showInDetail": true,
-        "searchWeight": 0.1
-      },
-      {
-        "key": "inputs",
-        "type": "list",
-        "label": "Inputs",
-        "showInList": false,
-        "showInDetail": true
-      },
-      {
-        "key": "outputs",
-        "type": "list",
-        "label": "Outputs",
-        "showInList": false,
-        "showInDetail": true
-      },
-      {
-        "key": "modalities",
-        "type": "tags",
-        "label": "Modalities",
-        "showInList": true,
-        "showInDetail": true,
-        "filterable": true
-      },
-      {
-        "key": "tasks",
-        "type": "tags",
-        "label": "Tasks",
-        "showInList": false,
-        "showInDetail": true,
-        "filterable": true
-      },
-      {
-        "key": "assumptions",
-        "type": "list",
-        "label": "Assumptions",
-        "showInList": false,
-        "showInDetail": true
-      },
-      {
-        "key": "limitations",
-        "type": "list",
-        "label": "Limitations",
-        "showInList": false,
-        "showInDetail": true
       },
       {
         "key": "references",
@@ -178,67 +133,255 @@
         "label": "Reference",
         "showInList": true,
         "showInDetail": true,
-        "searchWeight": 0.1,
-        "subfields": ["paper_title", "authors", "venue", "year", "doi_or_url"]
+        "searchWeight": 0.15,
+        "subfields": [
+          "authors",
+          "venue",
+          "year",
+          "doi_or_url"
+        ]
       },
       {
-        "key": "artifacts",
-        "type": "links",
-        "label": "Artifacts",
-        "showInList": true,
+        "key": "genai_role",
+        "type": "enum",
+        "label": "GenAI Role",
+        "showInList": false,
         "showInDetail": true,
-        "subfields": ["code_url", "dataset_url", "demo_url"]
+        "filterable": true
+      },
+      {
+        "key": "deployment",
+        "type": "tags",
+        "label": "Deployment",
+        "showInList": false,
+        "showInDetail": true,
+        "filterable": true
+      },
+      {
+        "key": "techniques",
+        "type": "tags",
+        "label": "GenAI Techniques",
+        "showInList": false,
+        "showInDetail": true,
+        "filterable": true
+      },
+      {
+        "key": "search_source",
+        "type": "enum",
+        "label": "Search Source",
+        "showInList": false,
+        "showInDetail": true,
+        "filterable": true
       },
       {
         "key": "tags",
         "type": "tags",
-        "label": "Tags",
-        "showInList": false,
+        "label": "Keywords",
         "showInDetail": true,
-        "searchWeight": 0.2,
-        "filterable": true
+        "filterable": true,
+        "searchWeight": 0.15
       },
       {
-        "key": "related_method_ids",
-        "type": "relations",
-        "label": "Related Entries",
+        "key": "application_domain",
+        "type": "longtext",
+        "label": "Application domain",
         "showInList": false,
         "showInDetail": true
       },
       {
-        "key": "maturity",
-        "type": "enum",
-        "label": "Maturity",
-        "showInList": true,
-        "showInDetail": true,
-        "filterable": true,
-        "values": ["research", "emerging", "established", "mature"]
+        "key": "specific_tasks",
+        "type": "longtext",
+        "label": "Specific tasks",
+        "showInList": false,
+        "showInDetail": true
       },
       {
-        "key": "automation_level",
-        "type": "enum",
-        "label": "Automation Level",
+        "key": "role_description",
+        "type": "longtext",
+        "label": "Role description",
         "showInList": false,
-        "showInDetail": true,
-        "values": ["manual", "semi-automated", "automated"]
+        "showInDetail": true
       },
       {
-        "key": "evidence_type",
+        "key": "input_format",
+        "type": "longtext",
+        "label": "Input format",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "output_format",
+        "type": "longtext",
+        "label": "Output format",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "deployment_evidence",
+        "type": "longtext",
+        "label": "Deployment evidence",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "rag",
+        "type": "longtext",
+        "label": "RAG",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "agents",
+        "type": "longtext",
+        "label": "Agents",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "prompt_engineering",
+        "type": "longtext",
+        "label": "Prompt engineering",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "event_log_standard",
+        "type": "longtext",
+        "label": "Event log standard",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "relevance",
+        "type": "longtext",
+        "label": "Relevance",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "claimed_value",
+        "type": "longtext",
+        "label": "Claimed value",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "evaluation",
+        "type": "longtext",
+        "label": "Evaluation",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "evaluation_design",
+        "type": "longtext",
+        "label": "Evaluation design",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "baseline",
+        "type": "longtext",
+        "label": "Baseline",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "claim_alignment",
+        "type": "longtext",
+        "label": "Claim alignment",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "code_reproducibility",
+        "type": "longtext",
+        "label": "Code reproducibility",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "data_reproducibility",
+        "type": "longtext",
+        "label": "Data reproducibility",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "prompt_reproducibility",
+        "type": "longtext",
+        "label": "Prompt reproducibility",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "repository",
+        "type": "longtext",
+        "label": "Repository",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "generalizability",
+        "type": "longtext",
+        "label": "Generalizability",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "applicability",
+        "type": "longtext",
+        "label": "Applicability",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "limitations",
+        "type": "longtext",
+        "label": "Limitations",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "future_work",
+        "type": "longtext",
+        "label": "Future work",
+        "showInList": false,
+        "showInDetail": true
+      },
+      {
+        "key": "claim_alignment_class",
         "type": "enum",
-        "label": "Evidence Type",
+        "label": "Claim Alignment Rating",
         "showInList": false,
         "showInDetail": true,
-        "filterable": true,
-        "values": ["survey", "framework", "algorithm", "tool"]
+        "filterable": true
+      },
+      {
+        "key": "generalizability_class",
+        "type": "enum",
+        "label": "Generalizability Rating",
+        "showInList": false,
+        "showInDetail": true,
+        "filterable": true
+      },
+      {
+        "key": "applicability_class",
+        "type": "enum",
+        "label": "Applicability Rating",
+        "showInList": false,
+        "showInDetail": true,
+        "filterable": true
       }
     ],
-
     "sort": {
       "default": "name",
-      "options": ["name", "year", "maturity"]
+      "options": [
+        "name",
+        "year"
+      ]
     }
   },
-
   "features": {
     "search": true,
     "compare": true,
@@ -248,20 +391,14 @@
     "themeToggle": true,
     "stats": true
   },
-
   "about": {
     "title": "About This Project",
-    "introduction": "This interactive visualization explores methods for applying process mining to unstructured data sources. It provides a comprehensive overview of techniques that bridge the gap between raw unstructured information and structured event logs suitable for process analysis.",
+    "introduction": "This repository presents the papers and classifications from a structured literature review of generative AI in process mining.",
     "sections": [
       {
-        "title": "The Pipeline",
-        "content": "The process mining pipeline for unstructured data consists of key stages, each addressing specific challenges in transforming raw data into actionable process insights.",
+        "title": "Process Mining Tasks",
+        "content": "The review classifies papers under event log generation and six other process mining activities.",
         "showSteps": true
-      },
-      {
-        "title": "Data Sources",
-        "content": "This taxonomy covers methods that work with various types of unstructured data.",
-        "showModalities": true
       }
     ]
   }

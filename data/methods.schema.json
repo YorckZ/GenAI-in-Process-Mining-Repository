@@ -1,47 +1,46 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Process Mining Methods",
-  "description": "Schema for process mining methods for unstructured data",
+  "title": "Generative AI for Process Mining Literature Review",
   "type": "object",
-  "required": ["methods", "metadata"],
+  "required": [
+    "metadata",
+    "pipeline_steps",
+    "methods"
+  ],
+  "additionalProperties": false,
   "properties": {
     "metadata": {
       "type": "object",
-      "required": ["version", "lastUpdated", "source"],
+      "required": [
+        "version",
+        "source"
+      ],
+      "additionalProperties": false,
       "properties": {
         "version": {
           "type": "string",
-          "description": "Schema version"
-        },
-        "lastUpdated": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Last update timestamp"
+          "minLength": 1
         },
         "source": {
           "type": "object",
-          "required": ["title", "authors", "year", "venue"],
+          "required": [
+            "workbook",
+            "worksheet",
+            "roleWorksheet"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "title": {
+            "workbook": {
               "type": "string",
-              "description": "Source paper title"
+              "minLength": 1
             },
-            "authors": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Paper authors"
-            },
-            "year": {
-              "type": "integer",
-              "description": "Publication year"
-            },
-            "venue": {
+            "worksheet": {
               "type": "string",
-              "description": "Publication venue"
+              "minLength": 1
             },
-            "doi_or_url": {
+            "roleWorksheet": {
               "type": "string",
-              "description": "DOI or URL to the paper"
+              "minLength": 1
             }
           }
         }
@@ -49,33 +48,52 @@
     },
     "pipeline_steps": {
       "type": "array",
-      "description": "Pipeline step definitions",
+      "minItems": 7,
+      "maxItems": 7,
       "items": {
         "type": "object",
-        "required": ["id", "name", "description", "order"],
+        "required": [
+          "id",
+          "name",
+          "description",
+          "order",
+          "color"
+        ],
+        "additionalProperties": false,
         "properties": {
           "id": {
-            "type": "string",
-            "enum": ["collect", "action_oriented", "conformance_checking", "performance_analysis", "predictive_monitoring", "process_discovery", "process_enhancement"]
+            "enum": [
+              "collect",
+              "action_oriented",
+              "conformance_checking",
+              "performance_analysis",
+              "predictive_monitoring",
+              "process_discovery",
+              "process_enhancement"
+            ]
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "order": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
           }
         }
       }
     },
     "methods": {
       "type": "array",
-      "description": "List of process mining methods",
       "items": {
         "type": "object",
         "required": [
@@ -83,148 +101,224 @@
           "name",
           "pipeline_step",
           "short_description",
-          "algorithm_summary",
-          "inputs",
-          "outputs",
-          "modalities",
-          "tasks",
-          "assumptions",
-          "limitations",
           "references",
+          "search_source",
           "tags",
-          "created_at",
-          "updated_at"
+          "deployment",
+          "techniques"
         ],
+        "additionalProperties": false,
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-            "description": "Unique identifier in kebab-case"
+            "pattern": "^paper-[0-9]+$"
           },
           "name": {
             "type": "string",
-            "minLength": 1,
-            "description": "Human-readable method name"
+            "minLength": 1
           },
           "pipeline_step": {
-            "type": "string",
-            "enum": ["collect", "action_oriented", "conformance_checking", "performance_analysis", "predictive_monitoring", "process_discovery", "process_enhancement"],
-            "description": "Primary pipeline step"
+            "enum": [
+              "collect",
+              "action_oriented",
+              "conformance_checking",
+              "performance_analysis",
+              "predictive_monitoring",
+              "process_discovery",
+              "process_enhancement",
+              null
+            ],
+            "description": "Review task ID, or null when General Tasks is marked n.a."
           },
           "short_description": {
             "type": "string",
-            "minLength": 10,
-            "maxLength": 500,
-            "description": "Brief description of the method"
-          },
-          "algorithm_summary": {
-            "type": "string",
-            "description": "Technical summary of the algorithm"
-          },
-          "inputs": {
-            "type": "array",
-            "items": { "type": "string" },
-            "minItems": 1,
-            "description": "Expected inputs"
-          },
-          "outputs": {
-            "type": "array",
-            "items": { "type": "string" },
-            "minItems": 1,
-            "description": "Produced outputs"
-          },
-          "modalities": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": ["text", "image", "video", "audio", "sensor", "real-time", "mixed"]
-            },
-            "minItems": 1,
-            "description": "Supported data modalities"
-          },
-          "tasks": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": ["cleaning", "chunking", "fusion", "abstraction", "correlation", "uncertainty", "visualization", "discovery", "conformance", "prediction"]
-            },
-            "minItems": 1,
-            "description": "Associated tasks"
-          },
-          "assumptions": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "Underlying assumptions"
-          },
-          "limitations": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "Known limitations"
+            "minLength": 1
           },
           "references": {
             "type": "object",
-            "required": ["paper_title", "authors", "venue", "year", "doi_or_url"],
+            "required": [
+              "year"
+            ],
+            "additionalProperties": false,
             "properties": {
-              "paper_title": {
-                "type": "string"
+              "year": {
+                "type": "integer"
               },
               "authors": {
-                "type": "array",
-                "items": { "type": "string" }
+                "type": "string",
+                "minLength": 1
               },
               "venue": {
-                "type": "string"
-              },
-              "year": {
-                "type": "integer",
-                "minimum": 1990,
-                "maximum": 2030
+                "type": "string",
+                "minLength": 1
               },
               "doi_or_url": {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               }
             }
           },
-          "artifacts": {
-            "type": "object",
-            "properties": {
-              "code_url": { "type": "string" },
-              "dataset_url": { "type": "string" },
-              "demo_url": { "type": "string" }
+          "genai_role": {
+            "enum": [
+              "Explanator",
+              "Extractor",
+              "Human-AI Interface",
+              "Transformer"
+            ]
+          },
+          "deployment": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "API",
+                "Cloud",
+                "Local"
+              ]
             }
+          },
+          "techniques": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "RAG",
+                "Agents",
+                "Prompt Engineering"
+              ]
+            }
+          },
+          "search_source": {
+            "enum": [
+              "Backward Search",
+              "Forward Search",
+              "Primary Search"
+            ]
           },
           "tags": {
             "type": "array",
-            "items": { "type": "string" },
-            "description": "Searchable tags"
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
-          "related_method_ids": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "IDs of related methods"
-          },
-          "maturity": {
+          "application_domain": {
             "type": "string",
-            "enum": ["research", "emerging", "established", "mature"],
-            "description": "Maturity level"
+            "minLength": 1
           },
-          "automation_level": {
+          "specific_tasks": {
             "type": "string",
-            "enum": ["manual", "semi-automated", "automated"],
-            "description": "Level of automation"
+            "minLength": 1
           },
-          "evidence_type": {
+          "role_description": {
             "type": "string",
-            "enum": ["survey", "framework", "algorithm", "tool"],
-            "description": "Type of evidence"
+            "minLength": 1
           },
-          "created_at": {
+          "input_format": {
             "type": "string",
-            "format": "date-time"
+            "minLength": 1
           },
-          "updated_at": {
+          "output_format": {
             "type": "string",
-            "format": "date-time"
+            "minLength": 1
+          },
+          "deployment_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agents": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt_engineering": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_log_standard": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relevance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claimed_value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evaluation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evaluation_design": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_alignment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code_reproducibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "data_reproducibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt_reproducibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "generalizability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "future_work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_alignment_class": {
+            "enum": [
+              "No",
+              "Partially",
+              "Yes"
+            ]
+          },
+          "generalizability_class": {
+            "enum": [
+              "Limited",
+              "No",
+              "Yes"
+            ]
+          },
+          "applicability_class": {
+            "enum": [
+              "No",
+              "Partially",
+              "Yes"
+            ]
           }
         }
       }

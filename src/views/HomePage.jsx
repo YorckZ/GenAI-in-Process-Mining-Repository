@@ -29,17 +29,24 @@ function StatsRow() {
       </div>
       <div className="stats-row__divider" />
       <div className="stats-row__item">
-        <span className="stats-row__value">{config?.visualization?.steps?.length ?? Object.keys(stats.stepCounts).length}</span>
-        <span className="stats-row__label">steps</span>
+        <span className="stats-row__value">
+          {config?.visualization?.steps?.length ?? Object.keys(stats.stepCounts).length}
+        </span>
+        {/*<span className="stats-row__label">steps</span>*/}
+        <span className="stats-row__label">Tasks</span>
       </div>
       {Object.keys(stats.fieldCounts).length > 0 && (
         <>
           <div className="stats-row__divider" />
           <div className="stats-row__item">
             <span className="stats-row__value">
-              {Object.values(stats.fieldCounts).reduce((sum, fc) => sum + Object.keys(fc).length, 0)}
+              {Object.values(stats.fieldCounts).reduce(
+                (sum, fc) => sum + Object.keys(fc).length,
+                0
+              )}
             </span>
-            <span className="stats-row__label">categories</span>
+            {/*<span className="stats-row__label">categories</span>*/}
+            <span className="stats-row__label">Tags</span>
           </div>
         </>
       )}
