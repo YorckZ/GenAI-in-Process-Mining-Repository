@@ -5016,10 +5016,10 @@
       "pipeline_step": "process_discovery",
       "short_description": "Lack of comprehensive process-mining-specific benchmarks for comparing the capabilities of commercial and open-source LLMs, compounded by challenges in objectively grading open-ended answers (2, 4, 7)",
       "references": {
-        "year": 2026,
-        "authors": "Anton Antonov, Humam Kourani, Alessandro Berti, Gyunam Park, and Wil M. P. Van Der Aalst",
-        "venue": "Enterprise, Business-Process and Information Systems Modeling",
-        "doi_or_url": "10.1007/978-3-032-28274-3_26"
+        "year": 2025,
+        "authors": "Alessandro Berti, Humam Kourani, and Wil M. P. van der Aalst",
+        "venue": "Process Mining Workshops",
+        "doi_or_url": "10.1007/978-3-031-82225-4_45"
       },
       "search_source": "Primary Search",
       "tags": [
@@ -5069,10 +5069,10 @@
       "pipeline_step": "performance_analysis",
       "short_description": "Nontechnical users face barriers to process mining; direct LLM analysis of large, sensitive event logs risks fabricated metrics, context-window overload, privacy breaches and unsafe generated code (1, 2, 5)",
       "references": {
-        "year": 2025,
-        "authors": "Alessandro Berti, Humam Kourani, and Wil M. P. van der Aalst",
-        "venue": "Process Mining Workshops",
-        "doi_or_url": "10.1007/978-3-031-82225-4_45"
+        "year": 2026,
+        "authors": "Anton Antonov, Humam Kourani, Alessandro Berti, Gyunam Park, and Wil M. P. Van Der Aalst",
+        "venue": "Enterprise, Business-Process and Information Systems Modeling",
+        "doi_or_url": "10.1007/978-3-032-28274-3_26"
       },
       "search_source": "Primary Search",
       "tags": [
